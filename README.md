@@ -26,7 +26,7 @@ git remote add origin https://github.com/YOUR_USERNAME/PulsarLab.git
 git push -u origin main
 ```
 Replace YOUR_USERNAME with your GitHub username. Sign in through Git Credential Manager or GitHub CLI if prompted. Never put an access token in source code.
-In the repository, open Settings > Pages. Under Build and deployment, select Deploy from a branch, choose main and /(root), then Save. On GitHub Free the repository must be public for Pages. GitHub will display the live URL once deployed; typically https://YOUR_USERNAME.github.io/PulsarLab/. Future commits to main will trigger publishing.
+In the repository, open Settings > Pages. Under Build and deployment, select Deploy from a branch, choose main and /(root), then Save. On GitHub Free the repository must be public for Pages. GitHub will display the live URL once deployed; typically https://Karl010-arch.github.io/PulsarLab/. Future commits to main will trigger publishing.
 
 ## Smoke test
 With Node.js installed, run `node tests/smoke-test.cjs`. This verifies required local assets, JavaScript syntax, data counts and a short actual neural-network training run. It is not a full browser UI test.
