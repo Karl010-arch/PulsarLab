@@ -1,0 +1,25 @@
+/* Ship viewport: the original galaxy photography becomes a subdued moving-space backdrop. */
+body:not(.light){background:radial-gradient(ellipse at 70% 28%,#182c49 0%,#101827 35%,#050813 80%);background-attachment:fixed}
+body:not(.light)::before{content:'';position:fixed;inset:0;z-index:-2;pointer-events:none;background:linear-gradient(145deg,#070b18bd,#101a30c9 45%,#080d1bcf 75%,#040711c4),url('crab.jpg') center 45%/cover no-repeat;opacity:.8}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1!important;background:transparent;pointer-events:none;display:block;border-radius:0;margin:0}
+#flightCockpit{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden;color:#929ec1;opacity:.55}
+.flight-edge{position:absolute;top:0;bottom:0;width:15px;background:linear-gradient(90deg,#080e1d9c,#8197c819,#0b142600);border-left:1px solid #90aad650}
+.flight-edge.left{left:var(--sidebar,236px);transform:scaleX(-1)}
+.flight-edge.right{right:0;border-left:0;border-right:1px solid #90aad650;background:linear-gradient(90deg,transparent,#8197c819,#080e1d9c)}
+.flight-bottom{position:absolute;bottom:0;left:var(--sidebar,236px);right:0;height:6px;border-top:1px solid #7c92c14f;background:linear-gradient(90deg,#171f3c,#3c4b71,#101b2e);box-shadow:0 -3px 20px #6c87c521}
+.fold .flight-edge.left,.fold .flight-bottom{left:0}
+#bar{position:relative;z-index:2}
+#side{background:linear-gradient(165deg,#101728f5,#0c1222 56%,#121b2f);border-right-color:#3a455d;box-shadow:5px 0 32px #03061030}
+#side .brandmark{box-shadow:0 0 18px #a7bcff24}
+#flightJump[hidden]{display:none!important}
+#flightJump{position:fixed;inset:0;pointer-events:none;z-index:1800;isolation:isolate;overflow:hidden;background:#030711;opacity:0;display:grid;place-items:center}
+#flightJump canvas{position:absolute;inset:0;z-index:-1;background:transparent;width:100%;height:100%;margin:0;border-radius:0}
+#flightJump .warp-target{display:grid;place-items:center;gap:9px;min-width:min(270px,90vw);padding:22px 30px;text-align:center;border:1px solid #a5baf654;border-radius:20px;background:#080e1eab;box-shadow:0 0 48px #768fef30;color:#edf3ff;backdrop-filter:blur(5px)}
+#flightJump .warp-icon{font-size:25px;line-height:1;color:#c2b4ff;text-shadow:0 0 14px #9d9cff}
+#flightJump small{font:600 11px ui-monospace,monospace;letter-spacing:2.5px;color:#b7c4f1}
+#flightJump strong{font-size:clamp(20px,3vw,30px);letter-spacing:-.035em;color:#f2f1ff}
+#flightJump .warp-line{height:2px;width:115px;background:linear-gradient(90deg,transparent,#bdb3ff,#87dcf1,transparent);box-shadow:0 0 10px #92adff}
+.light #flightCockpit{display:none}.light #sky{display:none}.light #side{background:#f9faff;box-shadow:none}
+@media(max-width:900px){.flight-edge.left,.flight-bottom{left:0}.flight-bottom{height:3px}.flight-edge{width:6px}}
+@media print{#flightCockpit,#flightJump,body::before{display:none!important}}
+@media(prefers-reduced-motion:reduce){#flightJump{display:none!important}}
